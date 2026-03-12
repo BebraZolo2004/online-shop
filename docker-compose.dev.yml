@@ -1,0 +1,27 @@
+services:
+  frontend:
+    build:
+      context: ./frontend      # вместо ./online-shop-frontend
+      dockerfile: Dockerfile
+    container_name: online-shop-frontend-1
+    ports:
+      - "5173:5173"            # Vite dev server
+    volumes:
+      - ./frontend:/app        # вместо ./online-shop-frontend:/app
+      - /app/node_modules
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    stdin_open: true
+    tty: true
+
+  backend:
+    build:
+    
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    container_name: online-shop-backend-1
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
